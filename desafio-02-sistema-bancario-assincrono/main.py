@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -22,6 +23,14 @@ app = FastAPI(
     description="API Bancária Assíncrona com suporte a transações e autenticação JWT.",
     version="1.0.0",
     lifespan=lifespan
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # React
+    allow_credentials=True,
+    allow_methods=["*"],  # inclui OPTIONS (preflight)
+    allow_headers=["*"],
 )
 
 # --- ROTAS DE AUTENTICAÇÃO E USUÁRIO ---
